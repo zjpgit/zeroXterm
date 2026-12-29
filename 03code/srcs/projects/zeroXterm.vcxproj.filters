@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="sources" />
+    <Filter Include="sources\common" />
+    <Filter Include="sources\login" />
+    <Filter Include="sources\net" />
+    <Filter Include="sources\widgets" />
+    <Filter Include="sources\workbench" />
+    <Filter Include="resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\sources\main.cpp"><Filter>sources</Filter></ClCompile>
+    <ClCompile Include="..\sources\common\Logger.cpp"><Filter>sources\common</Filter></ClCompile>
+    <ClInclude Include="..\sources\common\Logger.h"><Filter>sources\common</Filter></ClInclude>
+    <ClCompile Include="..\sources\common\ui.cpp"><Filter>sources\common</Filter></ClCompile>
+    <ClCompile Include="..\sources\common\i18n.cpp"><Filter>sources\common</Filter></ClCompile>
+    <ClInclude Include="..\sources\common\i18n.h"><Filter>sources\common</Filter></ClInclude>
+    <None Include="..\resources\translations\zeroXterm_zh_CN.ts"><Filter>resources</Filter></None>
+    <None Include="..\resources\translations\zeroXterm_en_US.ts"><Filter>resources</Filter></None>
+    <ClCompile Include="..\sources\common\dialog.cpp"><Filter>sources\common</Filter></ClCompile>
+    <ClInclude Include="..\sources\common\ui.h"><Filter>sources\common</Filter></ClInclude>
+    <ClInclude Include="..\sources\common\dialog.h"><Filter>sources\common</Filter></ClInclude>
+    <ClCompile Include="..\sources\login\login.cpp"><Filter>sources\login</Filter></ClCompile>
+    <ClInclude Include="..\sources\login\login.h"><Filter>sources\login</Filter></ClInclude>
+    <ClInclude Include="..\sources\net\connection.h"><Filter>sources\net</Filter></ClInclude>
+    <ClCompile Include="..\sources\net\session.cpp"><Filter>sources\net</Filter></ClCompile>
+    <ClInclude Include="..\sources\net\session.h"><Filter>sources\net</Filter></ClInclude>
+    <ClCompile Include="..\sources\net\transfer.cpp"><Filter>sources\net</Filter></ClCompile>
+    <ClCompile Include="..\sources\widgets\terminal.cpp"><Filter>sources\widgets</Filter></ClCompile>
+    <ClInclude Include="..\sources\widgets\terminal.h"><Filter>sources\widgets</Filter></ClInclude>
+    <ClCompile Include="..\sources\workbench\files.cpp"><Filter>sources\workbench</Filter></ClCompile>
+    <ClCompile Include="..\sources\workbench\transfers.cpp"><Filter>sources\workbench</Filter></ClCompile>
+    <ClCompile Include="..\sources\workbench\window.cpp"><Filter>sources\workbench</Filter></ClCompile>
+    <ClCompile Include="..\sources\workbench\titlebar.cpp"><Filter>sources\workbench</Filter></ClCompile>
+    <ClCompile Include="..\sources\workbench\home.cpp"><Filter>sources\workbench</Filter></ClCompile>
+    <ClCompile Include="..\sources\workbench\tabs.cpp"><Filter>sources\workbench</Filter></ClCompile>
+    <ClInclude Include="..\sources\workbench\window.h"><Filter>sources\workbench</Filter></ClInclude>
+    <None Include="..\resources\zeroXterm.qrc"><Filter>resources</Filter></None>
+    <None Include="..\resources\qss\dark.qss"><Filter>resources</Filter></None>
+  </ItemGroup>
+</Project>

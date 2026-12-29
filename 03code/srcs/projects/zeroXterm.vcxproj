@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C264298F-0425-49E6-A660-93255F149A21}</ProjectGuid>
+    <RootNamespace>zeroXterm</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <QtDir Condition="'$(QtDir)'==''">C:\Qt\Qt5.13.0\5.13.0\msvc2017_64</QtDir>
+    <Deps>$(ProjectDir)..\..\thirdparty</Deps>
+    <OutDir>$(ProjectDir)..\bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\build\$(Platform)\$(Configuration)\</IntDir>
+    <Sfx Condition="'$(Configuration)'=='Debug'">d</Sfx>
+    <DeployFlag Condition="'$(Configuration)'=='Debug'">--debug</DeployFlag>
+    <DeployFlag Condition="'$(Configuration)'=='Release'">--release</DeployFlag>
+    <LocalDebuggerEnvironment>PATH=$(QtDir)\bin;$(Deps)\bin;%PATH%</LocalDebuggerEnvironment>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 /permissive- %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat><WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NOMINMAX;QT_WIDGETS_LIB;QT_GUI_LIB;QT_NETWORK_LIB;QT_CORE_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\sources;$(Deps)\include;$(QtDir)\include;$(QtDir)\include\QtCore;$(QtDir)\include\QtGui;$(QtDir)\include\QtWidgets;$(QtDir)\include\QtNetwork;$(QtDir)\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation Condition="'$(Configuration)'=='Release'">false</GenerateDebugInformation><SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(Deps)\lib;$(QtDir)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libssh2.lib;vterm$(Sfx).lib;Ws2_32.lib;Qt5Widgets$(Sfx).lib;Qt5Gui$(Sfx).lib;Qt5Network$(Sfx).lib;Qt5Core$(Sfx).lib;qtmain$(Sfx).lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy /Y "$(Deps)\bin\libssh2.dll" "$(OutDir)libssh2.dll" || exit /b 1
+set "PATH=$(QtDir)\bin;%PATH%"
+"$(QtDir)\bin\windeployqt.exe" $(DeployFlag) --no-compiler-runtime --no-opengl-sw --no-angle --no-translations --svg "$(TargetPath)" || exit /b 1
+if not exist "$(OutDir)translations" mkdir "$(OutDir)translations"
+copy /Y "$(QtDir)\translations\qt_zh_CN.qm" "$(OutDir)translations\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\sources\main.cpp" />
+    <ClCompile Include="..\sources\common\Logger.cpp" />
+    <ClInclude Include="..\sources\common\Logger.h" />
+    <ClCompile Include="..\sources\common\ui.cpp" />
+    <ClCompile Include="..\sources\common\i18n.cpp" />
+    <ClInclude Include="..\sources\common\i18n.h" />
+    <None Include="..\resources\translations\zeroXterm_zh_CN.ts" />
+    <None Include="..\resources\translations\zeroXterm_en_US.ts" />
+    <ClCompile Include="..\sources\common\dialog.cpp" />
+    <ClInclude Include="..\sources\common\ui.h" />
+    <ClInclude Include="..\sources\common\dialog.h" />
+    <ClCompile Include="..\sources\login\login.cpp" />
+    <ClInclude Include="..\sources\login\login.h" />
+    <ClInclude Include="..\sources\net\connection.h" />
+    <ClCompile Include="..\sources\net\session.cpp" />
+    <ClInclude Include="..\sources\net\session.h" />
+    <ClCompile Include="..\sources\net\transfer.cpp" />
+    <ClCompile Include="..\sources\widgets\terminal.cpp" />
+    <ClInclude Include="..\sources\widgets\terminal.h" />
+    <ClCompile Include="..\sources\workbench\files.cpp" />
+    <ClCompile Include="..\sources\workbench\transfers.cpp" />
+    <ClCompile Include="..\sources\workbench\window.cpp" />
+    <ClCompile Include="..\sources\workbench\titlebar.cpp" />
+    <ClCompile Include="..\sources\workbench\home.cpp" />
+    <ClCompile Include="..\sources\workbench\tabs.cpp" />
+    <ClInclude Include="..\sources\workbench\window.h" />
+    <None Include="..\resources\zeroXterm.qrc" />
+    <None Include="..\resources\qss\dark.qss" />
+    <ClCompile Include="$(IntDir)moc_session.cpp" />
+    <ClCompile Include="$(IntDir)moc_terminal.cpp" />
+    <ClCompile Include="$(IntDir)qrc_zeroXterm.cpp" />
+    <QtAssets Include="..\resources\images\icons\*.svg;..\resources\qss\*.qss;..\resources\zeroXterm.qrc" />
+  </ItemGroup>
+  <Target Name="GenerateQtCode" BeforeTargets="ClCompile" Inputs="..\sources\net\session.h;..\sources\widgets\terminal.h;@(QtAssets)" Outputs="$(IntDir)moc_session.cpp;$(IntDir)moc_terminal.cpp;$(IntDir)qrc_zeroXterm.cpp">
+    <MakeDir Directories="$(IntDir)" />
+    <Exec Command="&quot;$(QtDir)\bin\moc.exe&quot; ..\sources\net\session.h -o &quot;$(IntDir)moc_session.cpp&quot;" />
+    <Exec Command="&quot;$(QtDir)\bin\moc.exe&quot; ..\sources\widgets\terminal.h -o &quot;$(IntDir)moc_terminal.cpp&quot;" />
+    <Exec Command="&quot;$(QtDir)\bin\rcc.exe&quot; ..\resources\zeroXterm.qrc -o &quot;$(IntDir)qrc_zeroXterm.cpp&quot;" />
+  </Target>
+  <Target Name="BuildLanguagePacks" BeforeTargets="ClCompile"
+          Inputs="..\resources\translations\zeroXterm_zh_CN.ts;..\resources\translations\zeroXterm_en_US.ts"
+          Outputs="$(OutDir)translations\zeroXterm_zh_CN.qm;$(OutDir)translations\zeroXterm_en_US.qm">
+    <MakeDir Directories="$(OutDir)translations" />
+    <Exec Command="&quot;$(QtDir)\bin\lrelease.exe&quot; ..\resources\translations\zeroXterm_zh_CN.ts -qm &quot;$(OutDir)translations\zeroXterm_zh_CN.qm&quot;" />
+    <Exec Command="&quot;$(QtDir)\bin\lrelease.exe&quot; ..\resources\translations\zeroXterm_en_US.ts -qm &quot;$(OutDir)translations\zeroXterm_en_US.qm&quot;" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
+

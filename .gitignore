@@ -1,0 +1,9 @@
+03code/srcs/bin/
+03code/srcs/build/
+03code/srcs/projects/.vs/
+03code/*.vcxproj.user
+03code/*.pro.user*
+03code/*.pyc
+__pycache__/
+01docs
+02UI
